@@ -9,8 +9,8 @@
 const U = (id) => `img/${id}.jpg`;
 
 window.MJ = {
-  whatsapp: "918390609646",
-  phone: "+91 83906 09646",
+  whatsapp: "918828822597",
+  phone: "+91 88288 22597",
 
   /* Prices are kept below but HIDDEN while rates are being finalised.
      Set to true to show "From ₹…" on destinations and packages again. */

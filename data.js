@@ -137,6 +137,10 @@ window.MJ = {
     { q: "How do I book and pay?", a: "Once you're happy with the itinerary, confirm with a small advance via UPI or bank transfer. The balance is due before travel. You'll receive all vouchers on WhatsApp and email." },
     { q: "Do you help with visas and flights?", a: "Yes. We assist with tourist visas for popular destinations (Dubai, Thailand, Bali, Europe and more) and can book flights at the best available fares." },
     { q: "What is your cancellation policy?", a: "Cancellation charges depend on the hotels and airlines involved and how close to travel you cancel. We share the exact policy in writing before you pay anything." },
+    { q: "Do you handle corporate and group trips?", a: "Yes. We plan team offsites, incentive trips, off-site meetings, college trips, pilgrimage tours and family reunions for groups of 20 to 50 people, with one coordinator handling everything end to end." },
+    { q: "Can we change the headcount after booking?", a: "Yes. Names and numbers can change up to the hotel and transport cut-off dates, which we share with you in writing at the time of booking." },
+    { q: "How does payment work for companies and groups?", a: "A small advance confirms the booking and the balance is due before travel. You get one clear, itemised bill covering hotels, transport, meals and activities, so it's easy to get approved." },
+    { q: "Do you keep our company details confidential?", a: "Always. We never share client names, guest lists or trip details with anyone." },
     { q: "Is support really available 24/7?", a: "Yes — once you're travelling, your trip planner and our support line are available on WhatsApp and phone around the clock." },
   ],
 };

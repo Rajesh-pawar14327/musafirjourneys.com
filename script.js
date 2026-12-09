@@ -459,9 +459,32 @@
     const req = $$("input[required]", form), bad = req.filter(i => !validate(i));
     if (bad.length) { bad[0].focus(); return; }
     const v = Object.fromEntries(new FormData(form));
-    const txt = `Hi Musafir Journeys! New trip enquiry:\nName: ${v.name}\nPhone: ${v.phone}\nDestination: ${v.dest || "-"}\nDate: ${v.date || "flexible"}\nTravellers: ${v.pax}\nBudget/person: ${v.budget}\nNotes: ${v.msg || "-"}${via("Quote form")}`;
+    const head = { Corporate: "🏢 CORPORATE ENQUIRY", Group: "👥 GROUP ENQUIRY" }[v.type] || "New trip enquiry";
+    const org = v.type === "Holiday" ? "" : `\n${v.type === "Corporate" ? "Company" : "Group / organisation"}: ${v.org || "-"}\nPurpose: ${v.purpose || "-"}`;
+    const txt = `Hi Musafir Journeys! ${head}:\nName: ${v.name}\nPhone: ${v.phone}${org}\nDestination: ${v.dest || "-"}\nDate: ${v.date || "flexible"}\nTravellers: ${v.pax}\nBudget/person: ${v.budget}\nNotes: ${v.msg || "-"}${via(v.type === "Holiday" ? "Quote form" : v.type + " quote form")}`;
     sendWA(txt);
-    form.reset();
+    form.reset(); applyTripType();
   });
+
+  /* ---------- Trip type (Holiday / Corporate / Group): extra fields for organisers ---------- */
+  const PURPOSES = {
+    Corporate: ["Team offsite / outing", "Incentive trip", "Off-site meeting / conference", "Annual trip / celebration", "Other"],
+    Group: ["College / school trip", "Pilgrimage tour", "Family reunion", "Friends' getaway", "Other"],
+  };
+  function applyTripType() {
+    const t = $("input[name=type]:checked", form).value, org = t !== "Holiday";
+    $$(".field--org", form).forEach(f => f.hidden = !org);
+    $("#e-org-label").textContent = t === "Corporate" ? "Company name" : "Group / organisation name";
+    $("#e-msg").placeholder = org ? "Hotel category, meeting space, activities, special requests…" : "Honeymoon, kids, special occasion, pace…";
+    if (org) {
+      $("#e-purpose").innerHTML = PURPOSES[t].map(x => `<option>${x}</option>`).join("");
+      if (+$("#e-pax").value < 20) $("#e-pax").value = 20;
+    } else if (+$("#e-pax").value >= 20) $("#e-pax").value = 2;
+  }
+  $$("input[name=type]", form).forEach(r => r.addEventListener("change", applyTripType));
+  $$("[data-trip]").forEach(a => a.addEventListener("click", () => {
+    $(`input[name=type][value=${a.dataset.trip === "group" ? "Group" : "Corporate"}]`, form).checked = true;
+    applyTripType();
+  }));
 
 })();
